@@ -57,3 +57,9 @@ markers = [
     "integration: тесты взаимодействия компонентов",
     "e2e: сквозные тесты всего пайплайна"
 ]
+
+[tool.uv.workspace]
+members = [
+    "mlflow",
+    "mlflow-practice",
+]
