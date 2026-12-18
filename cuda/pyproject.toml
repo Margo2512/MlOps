@@ -1,0 +1,21 @@
+[project]
+name = "cuda"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.6.0",
+    "scikit-learn>=1.10.0",
+]
+
+[dependency-groups]
+serve = [
+    "fastapi>=0.168.1",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+cuda = "cuda:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
