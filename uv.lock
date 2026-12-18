@@ -18,6 +18,7 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "flask-app",
     "mlflow-practice",
     "mlops",
 ]
@@ -833,6 +834,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/26/00/35d85dcce6c57fdc8
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl", hash = "sha256:f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c", size = 103424, upload-time = "2026-02-19T05:00:56.027Z" },
 ]
+
+[[package]]
+name = "flask-app"
+version = "0.1.0"
+source = { editable = "flask-app" }
+dependencies = [
+    { name = "flask" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "flask", specifier = ">=3.1.3" }]
 
 [[package]]
 name = "flask-cors"
@@ -1836,6 +1848,7 @@ name = "mlflow-practice"
 version = "0.1.0"
 source = { editable = "mlflow-practice" }
 dependencies = [
+    { name = "flask" },
     { name = "lightning" },
     { name = "matplotlib" },
     { name = "mlflow" },
@@ -1845,6 +1858,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "flask", specifier = ">=3.1.3" },
     { name = "lightning", specifier = ">=2.6.6" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mlflow", specifier = ">=3.18.1" },

@@ -69,4 +69,6 @@ markers = [
 members = [
     "mlflow",
     "mlflow-practice",
+    "docker",
 ]
+exclude = ["flask-app"]
