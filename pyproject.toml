@@ -71,4 +71,7 @@ members = [
     "mlflow-practice",
     "docker",
 ]
-exclude = ["flask-app"]
+exclude = [
+    "flask-app",
+    "cuda"
+]
