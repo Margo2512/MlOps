@@ -106,3 +106,105 @@ kubectl get pvc -A
 kubectl apply -f pod.yml -n demo
 kubectl delete -f pod.yml -n demo
 ```
+## Остановка и удаление кластера kind
+```bash
+kind delete cluster
+```
+Удаляет локальный кластер Kubernetes, созданный через `kind` (вместе с подами, namespace и другими ресурсами внутри него).
+
+## Установка и настройка Helm
+```bash
+winget install Helm.Helm
+```
+Проверка пути и версии Helm:
+```bash
+& ((Get-ChildItem -Path $env:LOCALAPPDATA\Microsoft\WinGet -Recurse -Filter "helm.exe" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName) version
+```
+Поиск пути к `helm.exe` и добавление его в `PATH`:
+```bash
+$helmPath = (Get-ChildItem -Path $env:LOCALAPPDATA\Microsoft\WinGet -Recurse -Filter "helm.exe" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+Write-Host "Helm path: $helmPath"
+
+$helmDir = Split-Path $helmPath
+[Environment]::SetEnvironmentVariable(
+    "Path",
+    [Environment]::GetEnvironmentVariable("Path", "User") + ";" + $helmDir,
+    "User"
+)
+
+$env:Path += ";" + (Split-Path $helmPath)
+helm version
+```
+## Работа с Helm
+
+Создание нового чарта:
+```bash
+helm create test-chart
+```
+Запуск тестового окружения через Docker Compose:
+```bash
+docker compose -f docker-compose.test.yaml
+```
+Установка/обновление релиза с файлом значений:
+```bash
+helm upgrade --install nginx -f test-values.yaml
+```
+Генерация манифестов из чарта без установки:
+```bash
+helm template test-chart --set replicaCount=3
+```
+Пробный прогон (dry-run) на сервере:
+```bash
+helm upgrade --install nginx test-chart --dry-run=server
+```
+Установка релиза в namespace `students`:
+```bash
+helm upgrade --install nginx test-chart -n students
+```
+Проверка сервиса на порту `8085`:
+```bash
+curl localhost:8085
+```
+Обновление количества реплик:
+```bash
+helm upgrade --install nginx test-chart -n students --set replicaCount=5
+```
+Просмотр подов и секретов в namespace:
+```bash
+kubectl get pods -n students
+kubectl get secrets -n students
+```
+Откат релиза к первой ревизии:
+```bash
+helm rollback nginx 1 -n students
+```
+Список релизов:
+```bash
+helm list
+helm list -n students
+```
+Установка с файлом значений внутри чарта:
+```bash
+helm upgrade --install nginx test-chart -n students -f test-chart/test-values.yaml
+```
+Пробный прогон с файлом значений:
+```bash
+helm upgrade --install nginx test-chart -n students -f test-chart/test-values.yaml --dry-run=server
+```
+Автоматический деплой через Helm:
+```bash
+helm upgrade --install $HELM_RELEASE $HELM_CHART --create-namespace -n some_namespace -set image.tag=$IMAGE_TAG
+
+helm upgrade --install $HELM_RELEASE $HELM_CHART --create-namespace -n some_namespace --rollback-on-failur
+
+helm upgrade --install $HELM_RELEASE $HELM_CHART --create-namespace -n some_namespace --cleanup-on-fail
+```
+
+Скачивание чарта из репозитория:
+```bash
+helm pull
+```
+Запуск тестов релиза:
+```bash
+helm test nginx -n students
+```
