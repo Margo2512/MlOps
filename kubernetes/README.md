@@ -1,0 +1,74 @@
+# Kubernetes Practice - kind
+## Установка и запуск кластера
+```bash
+winget install Kubernetes.kind
+docker info
+kind create cluster --config cluster-config.yaml
+```
+## Информация о кластере и контексте
+```bash
+kubectl cluster-info --context kind-kind
+kubectl cluster-info
+kubectl config current-context
+kubectl config view
+```
+## Namespace и поды
+```bash
+kubectl get namespaces
+kubectl get pods
+kubectl get namespace
+kubectl get namespaces
+kubectl get ns
+```
+## Поды в namespace stage
+```bash
+kubectl apply -f pods.yaml -n stage
+kubectl get pods
+kubectl get pods -n stage
+kubectl get pods -n stage -o wide
+```
+## Логи и отладка
+```bash
+kubectl logs nginx -n stage
+kubectl exec -it nginx -n stage -- bash
+kubectl debug nginx -n stage -it --image=busybox
+wget localhost:80
+```
+## Удаление пода
+```bash
+kubectl delete pod/nginx -n stage
+```
+## Deployment в namespace stage
+```bash
+kubectl apply -f deployment.yaml -n stage
+kubectl get deployment -n stage
+kubectl get pods -n stage
+kubectl describe pod <NAME> -n stage
+kubectl delete pod <NAME> -n stage
+```
+## Обновление образа и rollout
+```bash
+kubectl set image deployment/nginx-deployment -n stage nginx=nginx:1.14.0
+kubectl rollout history deploy/nginx-deployment -n stage
+kubectl rollout undo deploy/nginx-deployment -n stage --to-revision=1
+kubectl get deploy -n stage
+kubectl get rs -n stage
+```
+## Масштабирование
+```bash
+kubectl scale --replicas 5 deploy/nginx-deployment -n stage
+kubectl scale --replicas 1 rs/<NAME> -n stage
+```
+## Production и просмотр всех подов
+```bash
+kubectl apply -f deployment.yaml -n production
+kubectl get pods -n production
+kubectl get pods -o wide -A
+```
+## Удаление ресурсов
+```bash
+kubectl delete pods -l app=nginx -n stage
+kubectl delete deploy/nginx-deployment -n stage
+kubectl delete ns stage
+kubectl get ns
+```
