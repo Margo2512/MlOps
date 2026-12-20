@@ -72,3 +72,37 @@ kubectl delete deploy/nginx-deployment -n stage
 kubectl delete ns stage
 kubectl get ns
 ```
+## ConfigMap, Secrets, Storage и Pod
+### ConfigMap
+```bash
+kubectl create namespace demonstration
+kubectl apply -f configmap.yaml -n demonstration
+kubectl get cm -n demonstration
+kubectl describe cm myconfigmap -n demonstration
+kubectl edit cm myconfigmap -n demonstration
+kubectl logs env-configmap -n demonstration
+```
+### Deployment и поды
+```bash
+kubectl create deployment my-dep --image=busybox -n demonstration
+kubectl get deploy -n demonstration
+kubectl get pods -n demonstration
+kubectl delete pod <NAME> -n demonstration
+```
+### Вход в под и Secrets
+```bash
+kubectl exec -it configmap-demo-pod -n demo -- /bin/sh
+kubectl apply -f secret.yaml -n demo
+kubectl delete -f secret.yaml -n demo
+```
+### Storage
+```bash
+kubectl get sc
+kubectl get pvc -n demo
+kubectl get pvc -A
+```
+### Pod из манифеста
+```bash
+kubectl apply -f pod.yml -n demo
+kubectl delete -f pod.yml -n demo
+```
