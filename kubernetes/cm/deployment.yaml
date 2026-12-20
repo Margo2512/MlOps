@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game-demo-deployment
+  labels:
+    app: game-demo-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: game-demo
+  template:
+    metadata:
+      labels:
+        app: game-demo
+    spec:
+      containers:
+        - name: demo
+          image: alpine
+          command: ["sleep", "3600"]
+          env:
+            - name: PLAYER_INITIAL_LIVES
+              valueFrom:
+                configMapKeyRef:
+                  name: game-demo
+                  key: player_initial_lives
+          volumeMounts:
+            - name: config
+              mountPath: "/config"
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            # Provide the name of the ConfigMap you want to mount.
+            name: game-demo
+            # An array of keys from the ConfigMap to create as files
+            items:
+              - key: "game.properties"
+                path: "game.properties"
+              - key: "user-interface.properties"
+                path: "user-interface.properties"
